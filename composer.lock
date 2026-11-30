@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "91857a5124e46a35320ada8552bef73f",
+    "content-hash": "912be899bffaa3c88e6c0d518a5dbc96",
     "packages": [
         {
             "name": "aternos/io",
@@ -96,24 +96,24 @@
         },
         {
             "name": "aternos/taskmaster",
-            "version": "v1.2.2",
+            "version": "v2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aternosorg/taskmaster.git",
-                "reference": "4eaa76dc03ac14da9140daf522fb3aec8328eb40"
+                "reference": "bc842fc16efabca0a23a44806b624928e64db453"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aternosorg/taskmaster/zipball/4eaa76dc03ac14da9140daf522fb3aec8328eb40",
-                "reference": "4eaa76dc03ac14da9140daf522fb3aec8328eb40",
+                "url": "https://api.github.com/repos/aternosorg/taskmaster/zipball/bc842fc16efabca0a23a44806b624928e64db453",
+                "reference": "bc842fc16efabca0a23a44806b624928e64db453",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1"
+                "php": ">=8.3"
             },
             "require-dev": {
-                "phpbench/phpbench": "^1.2",
-                "phpunit/phpunit": "^10.4"
+                "phpbench/phpbench": "^1.4",
+                "phpunit/phpunit": "^11.5"
             },
             "suggest": {
                 "ext-parallel": "Required for thread workers",
@@ -138,9 +138,10 @@
             "description": "Object-oriented PHP library for running tasks in parallel",
             "support": {
                 "issues": "https://github.com/aternosorg/taskmaster/issues",
-                "source": "https://github.com/aternosorg/taskmaster/tree/v1.2.2"
+                "source": "https://github.com/aternosorg/taskmaster/tree/v2.0.1"
             },
-            "time": "2025-03-06T13:23:04+00:00"
+            "time": "2026-06-29T13:41:21+00:00",
+            "published-time": "2026-06-29T13:43:27+00:00"
         },
         {
             "name": "pocketmine/binaryutils",
@@ -1867,5 +1868,5 @@
         "ext-zlib": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
