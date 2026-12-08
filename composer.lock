@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8c3eac8dfcaa7a3cc6e0df8de6bd5ad3",
+    "content-hash": "63224134f8f5aaca4f020110483d41ae",
     "packages": [
         {
             "name": "aternos/io",
-            "version": "v2.0.1",
+            "version": "v2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aternosorg/php-io.git",
-                "reference": "027ffa3378495d6b1faa3ea4935827712a589d8a"
+                "reference": "84e1ae6c9e52e97d58b7f1e6cf626b529841180b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aternosorg/php-io/zipball/027ffa3378495d6b1faa3ea4935827712a589d8a",
-                "reference": "027ffa3378495d6b1faa3ea4935827712a589d8a",
+                "url": "https://api.github.com/repos/aternosorg/php-io/zipball/84e1ae6c9e52e97d58b7f1e6cf626b529841180b",
+                "reference": "84e1ae6c9e52e97d58b7f1e6cf626b529841180b",
                 "shasum": ""
             },
             "require": {
@@ -45,31 +45,34 @@
             "description": "PHP library for IO operations",
             "support": {
                 "issues": "https://github.com/aternosorg/php-io/issues",
-                "source": "https://github.com/aternosorg/php-io/tree/v2.0.1"
+                "source": "https://github.com/aternosorg/php-io/tree/v2.0.2"
             },
-            "time": "2025-04-29T12:51:16+00:00"
+            "time": "2026-07-01T09:54:56+00:00",
+            "published-time": "2026-07-01T09:55:50+00:00"
         },
         {
             "name": "aternos/nbt",
-            "version": "v1.12.1",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aternosorg/php-nbt.git",
-                "reference": "602bc557b74cd19ee695b91b1869cfd0731b42d7"
+                "reference": "72cbc34e076ae95d7343a3b99fb73346862251a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aternosorg/php-nbt/zipball/602bc557b74cd19ee695b91b1869cfd0731b42d7",
-                "reference": "602bc557b74cd19ee695b91b1869cfd0731b42d7",
+                "url": "https://api.github.com/repos/aternosorg/php-nbt/zipball/72cbc34e076ae95d7343a3b99fb73346862251a6",
+                "reference": "72cbc34e076ae95d7343a3b99fb73346862251a6",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "ext-mbstring": "*",
                 "ext-zlib": "*",
-                "php": ">=8.1",
-                "php-64bit": "*",
-                "pocketmine/binaryutils": "^0.2.1"
+                "php": ">=8.4",
+                "php-64bit": "*"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^13.4"
             },
             "type": "library",
             "autoload": {
@@ -90,9 +93,10 @@
             "description": "PHP library to parse, modify, and create NBT objects",
             "support": {
                 "issues": "https://github.com/aternosorg/php-nbt/issues",
-                "source": "https://github.com/aternosorg/php-nbt/tree/v1.12.1"
+                "source": "https://github.com/aternosorg/php-nbt/tree/v2.0.0"
             },
-            "time": "2024-12-21T18:52:28+00:00"
+            "time": "2026-11-27T13:56:07+00:00",
+            "published-time": "2026-11-27T14:03:39+00:00"
         },
         {
             "name": "aternos/taskmaster",
@@ -142,48 +146,6 @@
             },
             "time": "2026-06-29T13:41:21+00:00",
             "published-time": "2026-06-29T13:43:27+00:00"
-        },
-        {
-            "name": "pocketmine/binaryutils",
-            "version": "0.2.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pmmp/BinaryUtils.git",
-                "reference": "ccfc1899b859d45814ea3592e20ebec4cb731c84"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/pmmp/BinaryUtils/zipball/ccfc1899b859d45814ea3592e20ebec4cb731c84",
-                "reference": "ccfc1899b859d45814ea3592e20ebec4cb731c84",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4 || ^8.0",
-                "php-64bit": "*"
-            },
-            "require-dev": {
-                "phpstan/extension-installer": "^1.0",
-                "phpstan/phpstan": "~1.10.3",
-                "phpstan/phpstan-phpunit": "^1.0",
-                "phpstan/phpstan-strict-rules": "^1.0.0",
-                "phpunit/phpunit": "^9.5 || ^10.0 || ^11.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "pocketmine\\utils\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "LGPL-3.0"
-            ],
-            "description": "Classes and methods for conveniently handling binary data",
-            "support": {
-                "issues": "https://github.com/pmmp/BinaryUtils/issues",
-                "source": "https://github.com/pmmp/BinaryUtils/tree/0.2.6"
-            },
-            "time": "2024-03-04T15:04:17+00:00"
         }
     ],
     "packages-dev": [

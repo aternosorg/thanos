@@ -16,8 +16,11 @@ use InvalidArgumentException;
 class McaWriter
 {
     protected int $dataOffset = 8192;
+    /** @var int[] Byte offset of each of the 1024 chunks in the file */
     protected array $offsets;
+    /** @var int[] Size in bytes of each of the 1024 chunks */
     protected array $sizes;
+    /** @var int[] Last modification timestamp of each of the 1024 chunks */
     protected array $timestamps;
     protected bool $finalized = false;
 

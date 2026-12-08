@@ -17,8 +17,11 @@ class McaReader
 {
     public const string MCA_FILE_PATTERN = "#r\.(-?\d+)\.(-?\d+)\.mca$#";
 
+    /** @var int[]|null Byte offset of each of the 1024 chunks in the file, null until the header is read */
     protected ?array $offsets = null;
+    /** @var int[]|null Size in bytes of each of the 1024 chunks, null until the header is read */
     protected ?array $sizes = null;
+    /** @var int[]|null Last modification timestamp of each of the 1024 chunks, null until the header is read */
     protected ?array $timestamps = null;
 
     /**

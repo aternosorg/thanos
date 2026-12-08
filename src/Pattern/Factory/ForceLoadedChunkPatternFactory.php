@@ -89,7 +89,7 @@ class ForceLoadedChunkPatternFactory implements DimensionPatternFactoryInterface
             $coordinates = $this->parseLegacyForgeLoadedChunks($list);
         }
 
-        $tickets = $data->getList("tickets", TagType::TAG_Compound);
+        $tickets = $data->getList("tickets", TagType::COMPOUND);
         if ($tickets === null) {
             return $coordinates;
         }
@@ -115,15 +115,12 @@ class ForceLoadedChunkPatternFactory implements DimensionPatternFactoryInterface
      */
     protected function parseLegacyForgeLoadedChunks(LongArrayTag $list): array
     {
-        $data = $list->getRawValue();
         $coordinates = [];
-        $currentCoordinate = [];
-        for ($i = 0; $i < count($list) * 2; $i++) {
-            $currentCoordinate[] = unpack("N", $data, $i * 4)[1] << 32 >> 32;
-            if ($i % 2 === 1) {
-                $coordinates[] = $currentCoordinate;
-                $currentCoordinate = [];
-            }
+        foreach ($list as $packedPosition) {
+            // The upper 32 bits hold the signed x coordinate, the lower 32 bits the signed z coordinate
+            $x = $packedPosition >> 32;
+            $z = $packedPosition << 32 >> 32;
+            $coordinates[] = [$x, $z];
         }
         return $coordinates;
     }
