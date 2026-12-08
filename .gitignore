@@ -1,6 +1,7 @@
 .idea/
 vendor/
 test.php
-.phpunit.cache
+.phpunit.cache/
 v1/
 tests/data/
+phpunit.xml
