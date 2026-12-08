@@ -8,10 +8,10 @@ use Aternos\IO\Interfaces\Features\GetNameInterface;
 use Aternos\IO\Interfaces\Features\SetPositionInterface;
 use Aternos\IO\Interfaces\Features\WriteInterface;
 use Aternos\IO\System\File\File;
+use Aternos\Thanos\Exception\InvalidArgumentException;
 use Aternos\Thanos\Exception\McaExceptionInterface;
 use Aternos\Thanos\Exception\McaFileException;
 use Aternos\Thanos\Mca\Entry\McaEntryInterface;
-use InvalidArgumentException;
 
 class McaWriter
 {
@@ -68,6 +68,7 @@ class McaWriter
      * @param McaEntryInterface $entry
      * @return $this
      * @throws McaExceptionInterface
+     * @throws InvalidArgumentException
      */
     public function writeEntry(McaEntryInterface $entry): static
     {

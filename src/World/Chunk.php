@@ -6,6 +6,7 @@ use Aternos\Nbt\IO\Reader\StringReader;
 use Aternos\Nbt\NbtFormat;
 use Aternos\Nbt\Tag\Tag;
 use Aternos\Thanos\Exception\McaExceptionInterface;
+use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Aternos\Thanos\Mca\Entry\McaEntry;
 use Aternos\Thanos\Mca\Entry\McaEntryInterface;
 use Exception;
@@ -66,6 +67,7 @@ class Chunk
      * @param int $maxContentLength
      * @return T|null
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     public function findChunkTag(string $tagClass, string $key, int $maxContentLength): ?Tag
     {
@@ -103,6 +105,7 @@ class Chunk
      * @param int $maxContentLength
      * @return Tag|null
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     protected function findTag(McaEntryInterface $entry, string $tagClass, string $key, int $maxContentLength): ?Tag
     {
@@ -126,6 +129,7 @@ class Chunk
      * @param int $length
      * @return string|null
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     protected function readEntryAfter(McaEntryInterface $entry, string $prefix, int $length): ?string
     {

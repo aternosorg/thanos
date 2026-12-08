@@ -5,9 +5,11 @@ namespace Aternos\Thanos\Tests\Mca;
 use Aternos\IO\Exception\IOException;
 use Aternos\IO\System\File\File;
 use Aternos\IO\System\File\TempMemoryFile;
+use Aternos\Thanos\Exception\InvalidArgumentException;
 use Aternos\Thanos\Exception\McaFileException;
 use Aternos\Thanos\Mca\McaReader;
 use Aternos\Thanos\Tests\ThanosTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
 
 class McaReaderTest extends ThanosTestCase
@@ -36,6 +38,17 @@ class McaReaderTest extends ThanosTestCase
         $this->assertEquals(23, $chunk->getZPos());
 
         $reader->close();
+    }
+
+    #[TestWith([-1])]
+    #[TestWith([1024])]
+    public function testGetChunkRejectsIndexOutsideRegion(int $index): void
+    {
+        $reader = McaReader::open(static::TEST_REGION);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage("Chunk index " . $index . " is outside of 0 to 1023 in r.0.0.mca");
+        $reader->getChunk($index);
     }
 
     public function testCloseClosesResource(): void

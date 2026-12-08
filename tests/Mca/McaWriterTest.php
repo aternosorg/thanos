@@ -5,12 +5,12 @@ namespace Aternos\Thanos\Tests\Mca;
 use Aternos\IO\Exception\IOException;
 use Aternos\IO\System\File\File;
 use Aternos\IO\System\File\TempMemoryFile;
+use Aternos\Thanos\Exception\InvalidArgumentException;
 use Aternos\Thanos\Exception\McaFileException;
 use Aternos\Thanos\Mca\Entry\McaEntry;
 use Aternos\Thanos\Mca\McaReader;
 use Aternos\Thanos\Mca\McaWriter;
 use Aternos\Thanos\Tests\ThanosTestCase;
-use InvalidArgumentException;
 use ReflectionClass;
 
 class McaWriterTest extends ThanosTestCase

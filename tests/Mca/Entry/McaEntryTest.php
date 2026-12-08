@@ -4,6 +4,7 @@ namespace Aternos\Thanos\Tests\Mca\Entry;
 
 use Aternos\IO\Exception\IOException;
 use Aternos\IO\System\File\TempMemoryFile;
+use Aternos\Thanos\Exception\InvalidArgumentException;
 use Aternos\Thanos\Exception\McaFileException;
 use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Aternos\Thanos\Mca\Compression\LZ4BlockMcaDataReader;
@@ -12,7 +13,6 @@ use Aternos\Thanos\Mca\Compression\ZLibMcaDataReader;
 use Aternos\Thanos\Mca\Entry\CompressionMethod;
 use Aternos\Thanos\Mca\Entry\EntryHeader;
 use Aternos\Thanos\Mca\Entry\McaEntry;
-use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
 

@@ -5,6 +5,7 @@ namespace Aternos\Thanos\Pattern;
 use Aternos\Nbt\Tag\LongTag;
 use Aternos\Thanos\Exception\McaExceptionInterface;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Aternos\Thanos\World\Chunk;
 
 class InhabitedTimePattern implements ChunkPatternInterface
@@ -23,6 +24,7 @@ class InhabitedTimePattern implements ChunkPatternInterface
     /**
      * @inheritDoc
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     public function matches(Chunk $chunk): bool
     {

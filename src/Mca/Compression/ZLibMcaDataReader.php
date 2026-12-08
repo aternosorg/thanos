@@ -8,7 +8,6 @@ use Aternos\IO\Interfaces\Features\SetPositionInterface;
 use Aternos\Thanos\Exception\McaFileException;
 use Generator;
 use InflateContext;
-use RuntimeException;
 
 class ZLibMcaDataReader extends RawMcaDataReader
 {
@@ -32,13 +31,14 @@ class ZLibMcaDataReader extends RawMcaDataReader
 
     /**
      * @return InflateContext
+     * @throws McaFileException
      * @codeCoverageIgnore inflate_init cannot return false without options
      */
     protected function initContext(): InflateContext
     {
         $context = @inflate_init($this->encoding);
         if ($context === false) {
-            throw new RuntimeException("Could not initialize zlib inflate context");
+            throw new McaFileException("Could not initialize zlib inflate context");
         }
         return $context;
     }
