@@ -6,7 +6,7 @@ use Aternos\IO\Interfaces\Features\IsEndOfFileInterface;
 use Aternos\IO\Interfaces\Features\ReadInterface;
 use Aternos\IO\Interfaces\Features\SetPositionInterface;
 use Aternos\Thanos\Exception\McaFileException;
-use Aternos\Thanos\Exception\RuntimeException;
+use Aternos\Thanos\Exception\ThanosRuntimeException;
 use Generator;
 use InflateContext;
 
@@ -32,14 +32,14 @@ class ZLibMcaDataReader extends RawMcaDataReader
 
     /**
      * @return InflateContext
-     * @throws RuntimeException
+     * @throws ThanosRuntimeException
      * @codeCoverageIgnore inflate_init cannot return false without options
      */
     protected function initContext(): InflateContext
     {
         $context = @inflate_init($this->encoding);
         if ($context === false) {
-            throw new RuntimeException("Could not initialize zlib inflate context");
+            throw new ThanosRuntimeException("Could not initialize zlib inflate context");
         }
         return $context;
     }

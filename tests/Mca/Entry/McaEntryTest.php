@@ -4,8 +4,8 @@ namespace Aternos\Thanos\Tests\Mca\Entry;
 
 use Aternos\IO\Exception\IOException;
 use Aternos\IO\System\File\TempMemoryFile;
-use Aternos\Thanos\Exception\InvalidArgumentException;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\ThanosInvalidArgumentException;
 use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Aternos\Thanos\Mca\Compression\LZ4BlockMcaDataReader;
 use Aternos\Thanos\Mca\Compression\RawMcaDataReader;
@@ -199,7 +199,7 @@ class McaEntryTest extends McaEntryTestCase
         $entry->setReadChunkSize(8192);
         $this->assertEquals(8192, $property->getValue($entry));
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(ThanosInvalidArgumentException::class);
         $this->expectExceptionMessage("Read chunk size must be greater than 1");
         $entry->setReadChunkSize(0);
     }

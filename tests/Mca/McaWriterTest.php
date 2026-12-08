@@ -5,8 +5,8 @@ namespace Aternos\Thanos\Tests\Mca;
 use Aternos\IO\Exception\IOException;
 use Aternos\IO\System\File\File;
 use Aternos\IO\System\File\TempMemoryFile;
-use Aternos\Thanos\Exception\InvalidArgumentException;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\ThanosInvalidArgumentException;
 use Aternos\Thanos\Mca\Entry\McaEntry;
 use Aternos\Thanos\Mca\McaReader;
 use Aternos\Thanos\Mca\McaWriter;
@@ -55,7 +55,7 @@ class McaWriterTest extends ThanosTestCase
 
         $output = new TempMemoryFile();
         $writer = new McaWriter($output);
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(ThanosInvalidArgumentException::class);
         $this->expectExceptionMessage("Entry region index 2000 out of bounds");
         $writer->writeEntry($entry);
     }
@@ -70,7 +70,7 @@ class McaWriterTest extends ThanosTestCase
         $writer = new McaWriter($output);
         $writer->writeEntry($entry);
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(ThanosInvalidArgumentException::class);
         $this->expectExceptionMessage("Entry at index 123 already exists in");
         $writer->writeEntry($entry);
     }
