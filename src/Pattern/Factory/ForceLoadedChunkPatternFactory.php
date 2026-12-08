@@ -117,9 +117,10 @@ class ForceLoadedChunkPatternFactory implements DimensionPatternFactoryInterface
     {
         $coordinates = [];
         foreach ($list as $packedPosition) {
-            // The upper 32 bits hold the signed x coordinate, the lower 32 bits the signed z coordinate
-            $x = $packedPosition >> 32;
-            $z = $packedPosition << 32 >> 32;
+            // Packed like Minecraft's ChunkPos.asLong(): the lower 32 bits hold the signed x coordinate,
+            // the upper 32 bits the signed z coordinate, e.g. 0x00000007fffffffd is the chunk x = -3, z = 7
+            $x = $packedPosition << 32 >> 32;
+            $z = $packedPosition >> 32;
             $coordinates[] = [$x, $z];
         }
         return $coordinates;

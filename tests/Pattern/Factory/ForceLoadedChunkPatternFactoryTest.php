@@ -62,15 +62,42 @@ class ForceLoadedChunkPatternFactoryTest extends ThanosTestCase
         $this->assertInstanceOf(ListPattern::class, $pattern);
         $reflection = new ReflectionClass($pattern);
         $chunks = $reflection->getProperty("chunks")->getValue($pattern);
-        $this->assertEquals([[2, 5], [3, 5], [1, 5], [5, 3], [4, 1], [2, 1], [3, 1], [4, 3], [1, 4], [3, 4], [2, 2], [5, 4], [4, 2], [5, 5], [5, 1], [1, 3], [4, 5], [1, 1], [3, 3], [2, 3], [5, 2], [4, 4], [1, 2], [3, 2], [2, 4]], $chunks);
+        $this->assertEquals([[5, 2], [5, 3], [5, 1], [3, 5], [1, 4], [1, 2], [1, 3], [3, 4], [4, 1], [4, 3], [2, 2], [4, 5], [2, 4], [5, 5], [1, 5], [3, 1], [5, 4], [1, 1], [3, 3], [3, 2], [2, 5], [4, 4], [2, 1], [2, 3], [4, 2]], $chunks);
+    }
+
+    /**
+     * The chunks.dat fixture was written by a vanilla 1.21.4 server
+     * after running /forceload for the chunks (5, 2), (-3, 7) and (10, -4).
+     * The coordinates are chosen so that swapping x and z gives different chunks.
+     */
+    public function testParse1dot21dot4ForceLoadedChunks(): void
+    {
+        $pattern = $this->factory->makePattern(new Directory(static::TEST_FORCELOAD_1_21_4));
+        $this->assertInstanceOf(ListPattern::class, $pattern);
+        $reflection = new ReflectionClass($pattern);
+        $chunks = $reflection->getProperty("chunks")->getValue($pattern);
+        $this->assertEquals([[5, 2], [-3, 7], [10, -4]], $chunks);
+    }
+
+    /**
+     * Packs chunk coordinates the same way as Minecraft's ChunkPos.asLong():
+     * the lower 32 bits hold x, the upper 32 bits hold z.
+     *
+     * @param int $x
+     * @param int $z
+     * @return int
+     */
+    protected function packChunkPosition(int $x, int $z): int
+    {
+        return ($x & 0xFFFFFFFF) | (($z & 0xFFFFFFFF) << 32);
     }
 
     public function testParseLegacyForceLoadedChunksWithNegativeCoordinates(): void
     {
         $forced = new LongArrayTag();
-        $forced[] = (-3 << 32) | (7 & 0xFFFFFFFF);
-        $forced[] = (5 << 32) | (-2 & 0xFFFFFFFF);
-        $forced[] = (-1 << 32) | (-1 & 0xFFFFFFFF);
+        $forced[] = $this->packChunkPosition(-3, 7);
+        $forced[] = $this->packChunkPosition(5, -2);
+        $forced[] = $this->packChunkPosition(-1, -1);
 
         $data = new CompoundTag()
             ->set("data", new CompoundTag()
