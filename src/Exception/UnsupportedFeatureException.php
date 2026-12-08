@@ -2,9 +2,9 @@
 
 namespace Aternos\Thanos\Exception;
 
-use Exception;
+use RuntimeException;
 
-class UnsupportedFeatureException extends Exception implements ThanosExceptionInterface
+class UnsupportedFeatureException extends RuntimeException implements ThanosExceptionInterface
 {
 
 }
