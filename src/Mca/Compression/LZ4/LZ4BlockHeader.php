@@ -56,7 +56,7 @@ class LZ4BlockHeader
 
     /**
      * @param string $data
-     * @return array
+     * @return array{token: int, compressedLength: int, decompressedLength: int, checksum: int} Fields of the block header
      * @throws LZ4DataException
      */
     protected static function unpackHeader(string $data): array

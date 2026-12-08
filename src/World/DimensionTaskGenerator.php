@@ -14,6 +14,7 @@ use Aternos\Thanos\Pattern\Factory\DimensionPatternFactoryInterface;
 use Aternos\Thanos\Task\CopyFileTask;
 use Aternos\Thanos\Task\CreateDirectoryTask;
 use Aternos\Thanos\Task\ProcessRegionTask;
+use Aternos\Thanos\Task\ThanosTask;
 use Aternos\Thanos\Util\PathPair;
 use Generator;
 
@@ -31,7 +32,7 @@ class DimensionTaskGenerator
     /**
      * @param GetPathInterface&DirectoryInterface $source
      * @param GetPathInterface&DirectoryInterface $target
-     * @return Generator
+     * @return Generator<ThanosTask> Tasks that create the dimension in the target directory
      * @throws IOException
      */
     public function generateTasks(
@@ -128,8 +129,8 @@ class DimensionTaskGenerator
     /**
      * @param GetPathInterface&DirectoryInterface $source
      * @param GetPathInterface&DirectoryInterface $target
-     * @param array $excludedFiles
-     * @return Generator
+     * @param string[] $excludedFiles Names of files in the source directory that are not copied
+     * @return Generator<ThanosTask> Tasks that copy the source directory into the target directory
      * @throws IOException
      */
     protected function copyFilesInDirectory(
@@ -168,7 +169,7 @@ class DimensionTaskGenerator
      * @param (GetPathInterface&DirectoryInterface)|null $region
      * @param (GetPathInterface&DirectoryInterface)|null $entities
      * @param (GetPathInterface&DirectoryInterface)|null $poi
-     * @return Generator
+     * @return Generator<ThanosTask> Tasks that process the region files and copy the remaining files of the region, entities and poi directories
      * @throws IOException
      */
     protected function generateRegionTasks(
