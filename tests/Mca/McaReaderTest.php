@@ -51,6 +51,21 @@ class McaReaderTest extends ThanosTestCase
         $reader->getChunk($index);
     }
 
+    #[TestWith([2, 23])]
+    #[TestWith([34, 55])]
+    #[TestWith([-30, -9])]
+    #[TestWith([-62, 23])]
+    public function testGetChunkAtUsesPositionInsideRegion(int $x, int $z): void
+    {
+        $reader = McaReader::open(static::TEST_REGION);
+
+        $chunk = $reader->getChunkAt($x, $z);
+        $this->assertNotNull($chunk);
+        $this->assertEquals(738, $chunk->getRegionIndex());
+
+        $reader->close();
+    }
+
     public function testCloseClosesResource(): void
     {
         $file = new class extends TempMemoryFile {

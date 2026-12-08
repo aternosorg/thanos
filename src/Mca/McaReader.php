@@ -190,14 +190,20 @@ class McaReader
     }
 
     /**
-     * @param int $x
-     * @param int $z
+     * Get the chunk at the given chunk coordinates
+     *
+     * Only the position inside a region is used, so global coordinates and coordinates relative to the region
+     * both work. Coordinates of chunks in other regions are not rejected but map to the same position in this region.
+     *
+     * @param int $x Chunk x coordinate, global or relative to the region
+     * @param int $z Chunk z coordinate, global or relative to the region
      * @return McaEntry|null
      * @throws McaFileException
      */
     public function getChunkAt(int $x, int $z): ?McaEntry
     {
-        $index = ($x % 32) + ($z % 32) * 32;
+        // The lower 5 bits are the position inside the region, also for negative coordinates (-1 & 31 = 31)
+        $index = ($x & 31) + ($z & 31) * 32;
         return $this->getChunk($index);
     }
 
