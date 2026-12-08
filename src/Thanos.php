@@ -47,23 +47,25 @@ class Thanos
     public function snap(World $world, DirectoryInterface&GetPathInterface $destination): int
     {
         $taskmaster = $this->getTaskmaster();
-        $taskFactory = $world->getTaskFactory($this->patterns, $destination);
-        $taskmaster->addTaskFactory($taskFactory);
-
         $deletedChunks = 0;
-        foreach ($taskmaster->waitAndHandleTasks() as $task) {
-            if ($e = $task->getError()) {
-                $taskmaster->stop();
-                throw new SnapException("An error occurred while processing the world.", previous: $e);
-            }
-            if (!$task instanceof ProcessRegionTask) {
-                continue;
-            }
+        try {
+            $taskFactory = $world->getTaskFactory($this->patterns, $destination);
+            $taskmaster->addTaskFactory($taskFactory);
 
-            $deletedChunks += $task->getResult();
+            foreach ($taskmaster->waitAndHandleTasks() as $task) {
+                if ($e = $task->getError()) {
+                    throw new SnapException("An error occurred while processing the world.", previous: $e);
+                }
+                if (!$task instanceof ProcessRegionTask) {
+                    continue;
+                }
+
+                $deletedChunks += $task->getResult();
+            }
+        } finally {
+            // Workers keep running until they are stopped, also when creating or running a task fails
+            $taskmaster->stop();
         }
-
-        $taskmaster->stop();
 
         return $deletedChunks;
     }
