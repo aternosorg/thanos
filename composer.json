@@ -1,8 +1,8 @@
 {
   "name": "aternos/thanos",
   "description": "Simple library to detect and remove unused chunks from a Minecraft world.",
-  "type": "library",
   "license": "MIT",
+  "type": "library",
   "authors": [
     {
       "name": "Kurt Thiemann",
@@ -12,9 +12,12 @@
   "require": {
     "php": ">=8.4",
     "ext-zlib": "*",
-    "aternos/nbt": "^v1.9.0",
-    "aternos/taskmaster": "^1.1.3|^2.0.1",
-    "aternos/io": "^2.0"
+    "aternos/io": "^2.0",
+    "aternos/nbt": "^1.9.0",
+    "aternos/taskmaster": "^1.1.3 || ^2.0.1"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^12.4"
   },
   "suggest": {
     "ext-lz4": "Support for LZ4 compressed chunks (Minecraft 1.20.5+)"
@@ -28,9 +31,6 @@
     "psr-4": {
       "Aternos\\Thanos\\Tests\\": "tests/"
     }
-  },
-  "require-dev": {
-    "phpunit/phpunit": "^12.4"
   },
   "scripts": {
     "test": "phpunit --config phpunit.xml --testdox"
