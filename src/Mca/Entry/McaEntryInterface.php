@@ -44,4 +44,12 @@ interface McaEntryInterface
      * @return int
      */
     public function getZPos(): int;
+
+    /**
+     * Whether the entry data is stored in a separate .mcc file instead of the region file
+     *
+     * @return bool
+     * @throws McaExceptionInterface
+     */
+    public function isExternal(): bool;
 }

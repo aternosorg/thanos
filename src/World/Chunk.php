@@ -6,7 +6,6 @@ use Aternos\Nbt\IO\Reader\StringReader;
 use Aternos\Nbt\NbtFormat;
 use Aternos\Nbt\Tag\Tag;
 use Aternos\Thanos\Exception\McaExceptionInterface;
-use Aternos\Thanos\Mca\Entry\McaEntry;
 use Aternos\Thanos\Mca\Entry\McaEntryInterface;
 use Exception;
 
@@ -18,7 +17,7 @@ class Chunk
     protected array $chunkTagCache = [];
 
     /**
-     * @param McaEntry $chunkEntry
+     * @param McaEntryInterface $chunkEntry
      * @param McaEntryInterface|null $entityEntry
      * @param McaEntryInterface|null $pointsOfInterestEntry
      * @param int $regionXPos
@@ -35,17 +34,17 @@ class Chunk
     }
 
     /**
-     * @return McaEntry
+     * @return McaEntryInterface
      */
-    public function getChunkEntry(): McaEntry
+    public function getChunkEntry(): McaEntryInterface
     {
         return $this->chunkEntry;
     }
 
     /**
-     * @return McaEntry
+     * @return McaEntryInterface|null
      */
-    public function getEntityEntry(): McaEntry
+    public function getEntityEntry(): ?McaEntryInterface
     {
         return $this->entityEntry;
     }
