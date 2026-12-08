@@ -7,6 +7,7 @@ use Aternos\Thanos\World\Chunk;
 
 class TestPattern implements ChunkPatternInterface
 {
+    /** @var Chunk[] Chunks that were passed to this pattern, in order */
     public array $chunks = [];
     protected int $i = 0;
 

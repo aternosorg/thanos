@@ -30,6 +30,9 @@ class DimensionTaskGeneratorTest extends ThanosTestCase
         return $path;
     }
 
+    /**
+     * @return string[] Source paths of the task, relative to the base path
+     */
     protected function getSourcePaths(ThanosTask $task, string $basePath): array
     {
         $basePath = $this->normalizePath($basePath) . "/";
@@ -61,6 +64,9 @@ class DimensionTaskGeneratorTest extends ThanosTestCase
         return [];
     }
 
+    /**
+     * @return string[] Destination paths of the task, relative to the base path
+     */
     protected function getDestinationPaths(ThanosTask $task, string $basePath): array
     {
         $basePath = $this->normalizePath($basePath) . "/";
@@ -98,6 +104,9 @@ class DimensionTaskGeneratorTest extends ThanosTestCase
         return [];
     }
 
+    /**
+     * @return string[] Paths of all files in the world, relative to the world directory
+     */
     protected function getWorldFiles(bool $includeDirectories = false, string $worldPath = self::TEST_WORLD): array
     {
         $directory = new Directory($worldPath);
