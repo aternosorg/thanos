@@ -106,7 +106,7 @@ class Chunk
      */
     protected function findTag(McaEntryInterface $entry, string $tagClass, string $key, int $maxContentLength): ?Tag
     {
-        $prefix = pack("Cn", $tagClass::TYPE, strlen($key)) . $key;
+        $prefix = pack("Cn", $tagClass::TYPE->value, strlen($key)) . $key;
         $content = $this->readEntryAfter($entry, $prefix, $maxContentLength);
         if ($content === null) {
             return null;
