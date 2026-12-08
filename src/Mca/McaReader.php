@@ -15,7 +15,10 @@ use Generator;
 
 class McaReader
 {
-    public const string MCA_FILE_PATTERN = "#r\.(-?\d+)\.(-?\d+)\.mca$#";
+    /**
+     * Region file name with the region's x and z position, e.g. "r.-1.2.mca" (x = -1, z = 2)
+     */
+    public const string MCA_FILE_PATTERN = "#r\.(?<x>-?\d+)\.(?<z>-?\d+)\.mca$#";
 
     /** @var int[]|null Byte offset of each of the 1024 chunks in the file, null until the header is read */
     protected ?array $offsets = null;
@@ -32,12 +35,12 @@ class McaReader
     public static function open(string $filePath): static
     {
         preg_match(static::MCA_FILE_PATTERN, $filePath, $matches);
-        if (!isset($matches[1]) || !isset($matches[2])) {
+        if (!isset($matches["x"]) || !isset($matches["z"])) {
             throw new McaFileException("Unable to get region position from file name " . basename($filePath));
         }
 
         $file = new File($filePath);
-        return new static($file, intval($matches[1]), intval($matches[2]));
+        return new static($file, intval($matches["x"]), intval($matches["z"]));
     }
 
     /**
