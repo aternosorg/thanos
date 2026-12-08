@@ -100,6 +100,12 @@ class ChunkTest extends ThanosTestCase
         $this->assertNull($this->chunk->getPointsOfInterestEntry());
     }
 
+    public function testGetEntityEntryReturnsNullWithoutEntities(): void
+    {
+        $chunk = new Chunk($this->chunkEntry, null, null, 0, 0);
+        $this->assertNull($chunk->getEntityEntry());
+    }
+
     public function testGetCoordinates(): void
     {
         $chunk = new Chunk($this->chunks->getChunk(738), null, null, 2, 3);
