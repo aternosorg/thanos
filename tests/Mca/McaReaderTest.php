@@ -8,6 +8,7 @@ use Aternos\IO\System\File\TempMemoryFile;
 use Aternos\Thanos\Exception\McaFileException;
 use Aternos\Thanos\Mca\McaReader;
 use Aternos\Thanos\Tests\ThanosTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
 
 class McaReaderTest extends ThanosTestCase
@@ -34,6 +35,21 @@ class McaReaderTest extends ThanosTestCase
         $this->assertEquals(738, $chunk->getRegionIndex());
         $this->assertEquals(2, $chunk->getXPos());
         $this->assertEquals(23, $chunk->getZPos());
+
+        $reader->close();
+    }
+
+    #[TestWith([2, 23])]
+    #[TestWith([34, 55])]
+    #[TestWith([-30, -9])]
+    #[TestWith([-62, 23])]
+    public function testGetChunkAtUsesPositionInsideRegion(int $x, int $z): void
+    {
+        $reader = McaReader::open(static::TEST_REGION);
+
+        $chunk = $reader->getChunkAt($x, $z);
+        $this->assertNotNull($chunk);
+        $this->assertEquals(738, $chunk->getRegionIndex());
 
         $reader->close();
     }
