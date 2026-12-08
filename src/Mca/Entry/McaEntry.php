@@ -7,13 +7,13 @@ use Aternos\IO\Interfaces\Features\IsEndOfFileInterface;
 use Aternos\IO\Interfaces\Features\ReadInterface;
 use Aternos\IO\Interfaces\Features\SetPositionInterface;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\ThanosInvalidArgumentException;
 use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Aternos\Thanos\Mca\Compression\LZ4BlockMcaDataReader;
 use Aternos\Thanos\Mca\Compression\McaDataReaderInterface;
 use Aternos\Thanos\Mca\Compression\RawMcaDataReader;
 use Aternos\Thanos\Mca\Compression\ZLibMcaDataReader;
 use Generator;
-use InvalidArgumentException;
 
 class McaEntry implements McaEntryInterface
 {
@@ -59,6 +59,7 @@ class McaEntry implements McaEntryInterface
     /**
      * @param EntryHeader $header
      * @return McaDataReaderInterface
+     * @throws UnsupportedFeatureException
      */
     protected function getReader(EntryHeader $header): McaDataReaderInterface
     {
@@ -190,11 +191,12 @@ class McaEntry implements McaEntryInterface
     /**
      * @param int $readChunkSize
      * @return $this
+     * @throws ThanosInvalidArgumentException
      */
     public function setReadChunkSize(int $readChunkSize): static
     {
         if ($readChunkSize <= 1) {
-            throw new InvalidArgumentException("Read chunk size must be greater than 1");
+            throw new ThanosInvalidArgumentException("Read chunk size must be greater than 1");
         }
         $this->readChunkSize = $readChunkSize;
         return $this;

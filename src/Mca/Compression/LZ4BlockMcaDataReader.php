@@ -18,6 +18,7 @@ class LZ4BlockMcaDataReader extends AbstractMcaDataReader
 {
     /**
      * @inheritDoc
+     * @throws UnsupportedFeatureException
      */
     public function __construct(
         ReadInterface&IsEndOfFileInterface&SetPositionInterface $input,
@@ -31,6 +32,7 @@ class LZ4BlockMcaDataReader extends AbstractMcaDataReader
 
     /**
      * @return void
+     * @throws UnsupportedFeatureException
      * @codeCoverageIgnore cannot test missing extension
      */
     protected function checkLZ4Available(): void

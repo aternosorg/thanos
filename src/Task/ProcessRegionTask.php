@@ -6,6 +6,7 @@ use Aternos\Taskmaster\Task\OnChild;
 use Aternos\Thanos\Exception\FileSystemException;
 use Aternos\Thanos\Exception\McaExceptionInterface;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Aternos\Thanos\Mca\McaReader;
 use Aternos\Thanos\Mca\McaWriter;
 use Aternos\Thanos\Pattern\ChunkPatternInterface;
@@ -33,6 +34,7 @@ class ProcessRegionTask extends ThanosTask
      * @inheritDoc
      * @throws FileSystemException
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     #[OnChild]
     public function run(): int

@@ -10,8 +10,8 @@ use Aternos\IO\Interfaces\Features\WriteInterface;
 use Aternos\IO\System\File\File;
 use Aternos\Thanos\Exception\McaExceptionInterface;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\ThanosInvalidArgumentException;
 use Aternos\Thanos\Mca\Entry\McaEntryInterface;
-use InvalidArgumentException;
 
 class McaWriter
 {
@@ -68,6 +68,7 @@ class McaWriter
      * @param McaEntryInterface $entry
      * @return $this
      * @throws McaExceptionInterface
+     * @throws ThanosInvalidArgumentException
      */
     public function writeEntry(McaEntryInterface $entry): static
     {
@@ -75,11 +76,11 @@ class McaWriter
 
         $index = $entry->getRegionIndex();
         if ($index < 0 || $index >= 1024) {
-            throw new InvalidArgumentException("Entry region index " . $index . " out of bounds in " . $this->getFilename());
+            throw new ThanosInvalidArgumentException("Entry region index " . $index . " out of bounds in " . $this->getFilename());
         }
 
         if (!$this->allowEntryOverwrite && $this->sizes[$index] !== 0 && $this->offsets[$index] !== 0) {
-            throw new InvalidArgumentException("Entry at index " . $index . " already exists in " . $this->getFilename());
+            throw new ThanosInvalidArgumentException("Entry at index " . $index . " already exists in " . $this->getFilename());
         }
 
         $startOffset = $this->dataOffset;

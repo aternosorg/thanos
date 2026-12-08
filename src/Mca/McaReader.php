@@ -10,6 +10,7 @@ use Aternos\IO\Interfaces\Features\ReadInterface;
 use Aternos\IO\Interfaces\Features\SetPositionInterface;
 use Aternos\IO\System\File\File;
 use Aternos\Thanos\Exception\McaFileException;
+use Aternos\Thanos\Exception\ThanosInvalidArgumentException;
 use Aternos\Thanos\Mca\Entry\McaEntry;
 use Generator;
 
@@ -164,9 +165,13 @@ class McaReader
      * @param int $index
      * @return McaEntry|null
      * @throws McaFileException
+     * @throws ThanosInvalidArgumentException
      */
     public function getChunk(int $index): ?McaEntry
     {
+        if ($index < 0 || $index >= 1024) {
+            throw new ThanosInvalidArgumentException("Chunk index " . $index . " is outside of 0 to 1023 in " . $this->getFilename());
+        }
         $this->ensureHeaderIsRead();
 
         $offset = $this->offsets[$index];

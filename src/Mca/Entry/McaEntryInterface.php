@@ -3,6 +3,7 @@
 namespace Aternos\Thanos\Mca\Entry;
 
 use Aternos\Thanos\Exception\McaExceptionInterface;
+use Aternos\Thanos\Exception\UnsupportedFeatureException;
 use Generator;
 
 interface McaEntryInterface
@@ -10,6 +11,7 @@ interface McaEntryInterface
     /**
      * @return Generator<string>
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     public function getData(): Generator;
 
@@ -22,6 +24,7 @@ interface McaEntryInterface
     /**
      * @return string
      * @throws McaExceptionInterface
+     * @throws UnsupportedFeatureException
      */
     public function getAllData(): string;
 
