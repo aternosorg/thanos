@@ -8,6 +8,7 @@ use Aternos\IO\System\FilesystemElement;
 use Aternos\Nbt\Tag\CompoundTag;
 use Aternos\Nbt\Tag\IntArrayTag;
 use Aternos\Nbt\Tag\ListTag;
+use Aternos\Nbt\Tag\LongArrayTag;
 use Aternos\Nbt\Tag\StringTag;
 use Aternos\Thanos\Pattern\Factory\ForceLoadedChunkPatternFactory;
 use Aternos\Thanos\Pattern\ListPattern;
@@ -62,6 +63,21 @@ class ForceLoadedChunkPatternFactoryTest extends ThanosTestCase
         $reflection = new ReflectionClass($pattern);
         $chunks = $reflection->getProperty("chunks")->getValue($pattern);
         $this->assertEquals([[2, 5], [3, 5], [1, 5], [5, 3], [4, 1], [2, 1], [3, 1], [4, 3], [1, 4], [3, 4], [2, 2], [5, 4], [4, 2], [5, 5], [5, 1], [1, 3], [4, 5], [1, 1], [3, 3], [2, 3], [5, 2], [4, 4], [1, 2], [3, 2], [2, 4]], $chunks);
+    }
+
+    public function testParseLegacyForceLoadedChunksWithNegativeCoordinates(): void
+    {
+        $forced = new LongArrayTag();
+        $forced[] = (-3 << 32) | (7 & 0xFFFFFFFF);
+        $forced[] = (5 << 32) | (-2 & 0xFFFFFFFF);
+        $forced[] = (-1 << 32) | (-1 & 0xFFFFFFFF);
+
+        $data = new CompoundTag()
+            ->set("data", new CompoundTag()
+                ->set("Forced", $forced));
+
+        $chunks = $this->reflection->getMethod("getForceLoadedChunksFromTag")->invoke($this->factory, $data);
+        $this->assertEquals([[-3, 7], [5, -2], [-1, -1]], $chunks);
     }
 
     public function testMissingChunkDataFile(): void
